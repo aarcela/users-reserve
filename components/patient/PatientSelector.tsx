@@ -10,7 +10,7 @@ import { listPatients } from "@/app/services/patientService";
 import usePatients from "@/hooks/usePatient";
 
 interface PatientSelectorProps {
-  onSelectPatient: (patientId: string) => void;
+  onSelectPatient: (patientId: string, phone: string) => void;
   selectedPatient: string | null;
 }
 
@@ -55,8 +55,10 @@ export default function PatientSelector({
                 <li key={patient.uid}>
                   <button
                     type="button"
-                    onClick={() => onSelectPatient(patient.uid)}
-                    className={`w-full text-left p-3                     }`}
+                    onClick={() =>
+                      onSelectPatient(patient.uid, patient.phone ?? "")
+                    }
+                    className={`w-full text-left p-3`}
                   >
                     <div className="font-medium">
                       {patient.name} {patient.lastName}

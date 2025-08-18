@@ -5,9 +5,6 @@ import Link from "next/link";
 
 export default async function AdminPage() {
   const data = await getAppointments();
-
-  console.log("Appointnment: ", data);
-
   return (
     <>
       <div className="flex flex-col gap-2 ">

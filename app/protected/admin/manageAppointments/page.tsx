@@ -14,7 +14,10 @@ import ReserveForm from "@/components/reserve/ReserveForm";
 
 export default function NewAppointmentPage() {
   const router = useRouter();
-  const [selectedPatient, setSelectedPatient] = useState<string | null>(null);
+  const [selectedPatient, setSelectedPatient] = useState<{
+    uid: string;
+    phone: string;
+  } | null>(null);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [appointmentType, setAppointmentType] = useState("Consulta");
@@ -33,7 +36,7 @@ export default function NewAppointmentPage() {
 
       const appointmentDate = `${date}T${time}:00`;
       const success = await reserveAppointment(
-        selectedPatient,
+        selectedPatient.uid,
         appointmentDate,
         appointmentType,
       );
@@ -52,7 +55,6 @@ export default function NewAppointmentPage() {
     }
   };
 
-  // Get today's date in YYYY-MM-DD format for the min date
   const today = new Date();
   const minDate = today.toISOString().split("T")[0];
 
@@ -64,12 +66,17 @@ export default function NewAppointmentPage() {
         <div className="lg:w-1/3">
           <Label htmlFor="patient">Paciente</Label>
           <PatientSelector
-            onSelectPatient={setSelectedPatient}
-            selectedPatient={selectedPatient}
+            onSelectPatient={(uid, phone) => setSelectedPatient({ uid, phone })}
+            selectedPatient={selectedPatient?.uid ?? null}
           />
         </div>
 
-        {selectedPatient && <ReserveForm uid={selectedPatient} />}
+        {selectedPatient && (
+          <ReserveForm
+            uid={selectedPatient.uid}
+            phone={selectedPatient.phone}
+          />
+        )}
 
         {/* <div className="flex flex-col w-1/2 gap-4">
             <div>

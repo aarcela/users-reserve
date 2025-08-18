@@ -39,7 +39,7 @@ export default async function ProtectedPage() {
   }
 
   if (appointmentData.length === 0) {
-    return <ReserveForm uid={user?.id} />;
+    return <ReserveForm uid={user?.id} phone={userData?.phone} />;
   }
 
   // Assuming we're showing the first appointment (modify as needed)

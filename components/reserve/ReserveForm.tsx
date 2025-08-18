@@ -10,13 +10,27 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useRouter } from "next/navigation";
 
-function ReserveForm({ uid }: Patient) {
+function ReserveForm({ uid, phone }: Patient & { phone?: string }) {
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
   const [isLoading, setIsLoading] = useState(false);
-  //  const [formData, setFormData] = useState({
-  //      appointmentType: "regular",
-  //  });
   const router = useRouter();
+
+  const sendSMSNotification = async (
+    phone: string,
+    date: string,
+    type: string,
+  ) => {
+    try {
+      const message = `Tu cita (${type}) ha sido agendada para el día ${date}.`;
+      await fetch("/api/sendSMS", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, message }),
+      });
+    } catch (error) {
+      console.error("Error sending SMS:", error);
+    }
+  };
 
   const handleReserve = async (formData: FormData) => {
     const appointment_type = formData.get("appointmentType")?.toString() || "";
@@ -36,6 +50,10 @@ function ReserveForm({ uid }: Patient) {
       setIsLoading(false);
     } else {
       toast.success("Se agendó correctamente");
+      // Send SMS notification if phone is available
+      if (phone) {
+        await sendSMSNotification(phone, appointment_date, appointment_type);
+      }
       router.push("/protected");
       setIsLoading(false);
     }

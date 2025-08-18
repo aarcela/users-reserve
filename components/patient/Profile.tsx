@@ -36,6 +36,7 @@ function Profile({
     email: email || "",
     location: location || "",
     userType: userType || "",
+    phone: phone || "",
   });
 
   const router = useRouter();
@@ -49,6 +50,7 @@ function Profile({
         email: data.email,
         location: data.location,
         userType: data.userType,
+        phone: phone,
       });
       toast.success("Información editada correctamente");
     } else {
@@ -57,6 +59,7 @@ function Profile({
   };
 
   const handleCreate = async (form: FormData) => {
+    form.append("phone", "+" + phone);
     const { success } = await addUserInfo(uid, form); // Destructure API response
     if (success) {
       toast.success("Usuario creado correctamente");

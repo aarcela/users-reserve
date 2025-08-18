@@ -73,10 +73,13 @@ export const addUserInfo = async (
     const docId = formData.get("docId")?.toString();
     const email = formData.get("email")?.toString();
     const location = formData.get("location")?.toString();
+    const phone = formData.get("phone")?.toString();
     const type = formData.get("userType")?.toString();
     const { data, error: profileError } = await supabase
       .from("patient")
-      .insert([{ id: uid, name, location, email, lastName, docId }]);
+      .insert([
+        { id: uid, name, location, email, lastName, docId, phone, type },
+      ]);
     if (profileError) throw profileError;
     return { success: true, data: data };
   } catch {
